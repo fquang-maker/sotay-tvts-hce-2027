@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{margin:0;font-family:system-ui,sans-serif;background:#0B2D6B;color:#fff;min-height:100vh}
 #bgblur{position:fixed;inset:-30px;background:url('bg.png') center/cover no-repeat;filter:blur(6px) brightness(.93);z-index:-1}
-#gate{max-width:340px;margin:3vh auto;background:rgba(255,255,255,.96);color:#1a2340;border-radius:6px 14px 14px 6px;padding:16px 16px 16px 26px;text-align:center;box-shadow:inset 6px 0 12px rgba(11,45,107,.25),inset 1px 0 0 rgba(11,45,107,.4),0 18px 50px rgba(0,0,0,.55);position:relative}
+#gate{z-index:10;max-width:340px;margin:3vh auto;background:rgba(255,255,255,.96);color:#1a2340;border-radius:6px 14px 14px 6px;padding:16px 16px 16px 26px;text-align:center;box-shadow:inset 6px 0 12px rgba(11,45,107,.25),inset 1px 0 0 rgba(11,45,107,.4),0 18px 50px rgba(0,0,0,.55);position:relative}
 #gate::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(rgba(11,45,107,.35),rgba(11,45,107,.08),rgba(11,45,107,.35))}
 #gate input{width:100%;padding:12px;font-size:16px;border:1px solid #ccd4e6;border-radius:10px;margin:14px 0}
 #gate button{width:100%;padding:12px;font-size:16px;font-weight:700;background:#243e93;color:#fff;border:0;border-radius:10px}
@@ -36,7 +36,7 @@ header{padding:14px;text-align:center}header h1{font-size:19px;margin:0 0 10px}
 <img src="cover.png" alt="Bìa Sổ tay Tư vấn Tuyển sinh 2027" style="width:100%;border-radius:6px;display:block">
 <p style="margin:10px 0 0;font-size:13px;color:#0B2D6B;font-weight:600">Tài liệu lưu hành nội bộ — đăng nhập bằng email @hce.edu.vn</p>
 <input id="pw" type="email" placeholder="Email @hce.edu.vn" autocomplete="email" onkeydown="if(event.key==='Enter')unlock()" style="background:#fff">
-<button onclick="unlock()">Mở sổ tay</button><p id="err" style="color:#c0392b;margin:8px 0 0"></p>
+<button type="button" id="openBtn" onclick="unlock()">Mở sổ tay</button><p id="err" style="color:#c0392b;margin:8px 0 0"></p>
 </div></div>
 <div id="app" style="display:none">
 <header><h1>Sổ tay Tư vấn Tuyển sinh Đại học chính quy năm 2027 — HUE</h1>
