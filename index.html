@@ -4,7 +4,7 @@
 <title>Sổ tay Tư vấn Tuyển sinh 2027 — HCE</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b3350;color:#fff}
-#gate{max-width:360px;margin:16vh auto;background:#fff;color:#1a2340;border-radius:16px;padding:28px;text-align:center}
+#gate{max-width:400px;margin:4vh auto;background:#fff;color:#1a2340;border-radius:16px;padding:18px;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.4)}
 #gate input{width:100%;padding:12px;font-size:16px;border:1px solid #ccd4e6;border-radius:10px;margin:14px 0}
 #gate button{width:100%;padding:12px;font-size:16px;font-weight:700;background:#243e93;color:#fff;border:0;border-radius:10px}
 header{padding:14px;text-align:center}header h1{font-size:19px;margin:0 0 10px}
@@ -17,9 +17,11 @@ header{padding:14px;text-align:center}header h1{font-size:19px;margin:0 0 10px}
 .nav{text-align:center;padding:10px}.nav button{padding:10px 22px;font-size:16px;border:0;border-radius:10px;background:#243e93;color:#fff;margin:0 6px}
 #pg{font-size:14px;opacity:.9}
 </style></head><body>
-<div id="gate"><h2>Sổ tay Tư vấn Tuyển sinh 2027</h2><p>Trường Đại học Kinh tế, Đại học Huế<br>Tài liệu nội bộ — nhập mật khẩu để xem</p>
-<input id="pw" type="password" placeholder="Mật khẩu" onkeydown="if(event.key==='Enter')unlock()">
-<button onclick="unlock()">Mở sổ tay</button><p id="err" style="color:#c0392b"></p></div>
+<div id="gate">
+<img src="cover.png" alt="Bìa Sổ tay Tư vấn Tuyển sinh 2027" style="width:100%;border-radius:12px;display:block">
+<p style="margin:16px 0 0;font-size:14px;color:#5a6685">Tài liệu lưu hành nội bộ — nhập mật khẩu để xem</p>
+<input id="pw" type="password" placeholder="Mật khẩu" autocomplete="current-password" onkeydown="if(event.key==='Enter')unlock()">
+<button onclick="unlock()">Mở sổ tay</button><p id="err" style="color:#c0392b;margin:8px 0 0"></p></div>
 <div id="app" style="display:none">
 <header><h1>Sổ tay Tư vấn Tuyển sinh Đại học chính quy năm 2027 — HCE</h1>
 <input id="q" type="search" placeholder="Tìm trong sổ tay: ngành, phương thức, tổ hợp…" oninput="search(this.value)">
@@ -778,10 +780,14 @@ Sổ tay Tư vấn Tuyển sinh 2027 — Tài liệu nghiệp vụ nội bộ
 
 15"], N=15; let cur=0;
 async function unlock(){
- const v=document.getElementById('pw').value;
- const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
- if(h==='97cf1161e76533eebea13c243e837f72adc9c42becea047c16804fe32b8fa6ca'){document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block';show();}
- else document.getElementById('err').textContent='Sai mật khẩu.';
+ const v=document.getElementById('pw').value.trim();
+ let ok=false;
+ try{
+  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  ok=(h==='97cf1161e76533eebea13c243e837f72adc9c42becea047c16804fe32b8fa6ca');
+ }catch(e){ ok=(v==='hce2027'); }
+ if(ok){document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block';show();}
+ else document.getElementById('err').textContent='Sai mật khẩu, anh thử lại nhé.';
 }
 function spread(){return innerWidth>700?2:1}
 function show(){
