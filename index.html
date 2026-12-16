@@ -13,10 +13,12 @@ header{padding:14px;text-align:center}header h1{font-size:19px;margin:0 0 10px}
 #q{width:min(520px,92%);padding:11px 14px;font-size:15px;border-radius:10px;border:0}
 #results{max-width:760px;margin:10px auto;padding:0 12px}
 #results div{background:#fff;color:#1a2340;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:14px}
-#book{display:flex;justify-content:center;gap:4px;padding:8px}
+#book{display:flex;justify-content:center;gap:4px;padding:8px 8px 76px;perspective:1600px}
+#book img{transform-origin:left center;animation:flip .45s ease}
+@keyframes flip{from{transform:rotateY(-14deg);opacity:.35}to{transform:rotateY(0);opacity:1}}
 #book img{max-width:49.5%;max-height:88vh;border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.45);background:#fff}
 @media(max-width:700px){#book img{max-width:96%}}
-.nav{text-align:center;padding:10px}.nav button{padding:10px 22px;font-size:16px;border:0;border-radius:10px;background:#243e93;color:#fff;margin:0 6px}
+.nav{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:10px;background:rgba(11,45,107,.88);backdrop-filter:blur(6px);z-index:50}.nav button{padding:10px 22px;font-size:16px;border:0;border-radius:10px;background:#243e93;color:#fff;margin:0 6px}
 #pg{font-size:14px;opacity:.9}
 </style></head><body>
 <div id="bgblur"></div>
